@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yin & Yang — The Philosophy of Balance</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap');
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #1a1a1a;
+    --white: #f5f2ed;
+    --gray: #8a8a8a;
+    --light-gray: #e8e4df;
+    --accent: #c9b99a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    font-weight: 300;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem 4rem;
+    background: rgba(245,242,237,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(26,26,26,0.06);
+    transition: padding 0.3s;
+  }
+  nav.scrolled { padding: 1rem 4rem; }
+  nav .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; letter-spacing: 0.05em; }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav a { text-decoration: none; color: var(--black); font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; transition: opacity 0.3s; }
+  nav a:hover { opacity: 1; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+  }
+
+  .yin-yang-container {
+    width: 220px; height: 220px;
+    margin-bottom: 3rem;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .yin-yang-svg {
+    width: 100%; height: 100%;
+    animation: spin 20s linear infinite;
+    filter: drop-shadow(0 4px 30px rgba(26,26,26,0.08));
+    transition: filter 0.4s;
+  }
+
+  .yin-yang-container:hover .yin-yang-svg {
+    animation-duration: 4s;
+    filter: drop-shadow(0 8px 40px rgba(26,26,26,0.15));
+  }
+
+  .yin-yang-container::after {
+    content: 'hover to energize';
+    position: absolute; bottom: -2rem; left: 50%; transform: translateX(-50%);
+    font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gray); opacity: 0; transition: opacity 0.4s;
+  }
+  .yin-yang-container:hover::after { opacity: 1; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 300; line-height: 1.15;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .hero p {
+    max-width: 520px; font-size: 1.05rem;
+    color: var(--gray); line-height: 1.9;
+  }
+
+  .scroll-hint {
+    position: absolute; bottom: 3rem;
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gray); animation: bob 2s ease-in-out infinite;
+  }
+  .scroll-hint span { display: block; width: 1px; height: 30px; background: var(--gray); }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+
+  /* ── SECTIONS ── */
+  section { padding: 7rem 2rem; }
+
+  .container { max-width: 800px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--light-gray); }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300; line-height: 1.25;
+    margin-bottom: 2rem;
+  }
+
+  .section-text { color: #555; font-size: 1rem; margin-bottom: 1.5rem; }
+
+  /* ── ALTERNATING BG ── */
+  .alt-bg { background: var(--black); color: var(--white); }
+  .alt-bg .section-label { color: var(--accent); }
+  .alt-bg .section-label::after { background: rgba(255,255,255,0.1); }
+  .alt-bg .section-text { color: rgba(245,242,237,0.7); }
+
+  /* ── PRINCIPLES GRID ── */
+  .principles-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2.5rem; margin-top: 3rem;
+  }
+
+  .principle-card {
+    padding: 2rem;
+    border: 1px solid var(--light-gray);
+    border-radius: 2px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .principle-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(26,26,26,0.06);
+  }
+
+  .principle-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 400;
+    margin-bottom: 0.8rem;
+  }
+  .principle-card p { font-size: 0.92rem; color: #666; line-height: 1.7; }
+
+  /* ── EXAMPLES ── */
+  .example-list { margin-top: 3rem; }
+
+  .example-item {
+    display: grid; grid-template-columns: 100px 1fr;
+    gap: 2rem; align-items: start;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid rgba(245,242,237,0.1);
+  }
+  .example-item:first-child { border-top: 1px solid rgba(245,242,237,0.1); }
+
+  .example-icon {
+    font-size: 2.5rem; text-align: center;
+    width: 80px; height: 80px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(245,242,237,0.15);
+    border-radius: 50%;
+  }
+
+  .example-item h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 400;
+    margin-bottom: 0.5rem;
+  }
+  .example-item p { font-size: 0.92rem; color: rgba(245,242,237,0.6); line-height: 1.7; }
+
+  .example-tags { display: flex; gap: 0.6rem; margin-top: 0.8rem; flex-wrap: wrap; }
+  .example-tags span {
+    font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid rgba(245,242,237,0.15);
+    border-radius: 20px;
+    color: var(--accent);
+  }
+
+  /* ── TABLE ── */
+  .duality-table {
+    width: 100%; margin-top: 3rem;
+    border-collapse: collapse;
+  }
+  .duality-table th, .duality-table td {
+    padding: 1rem 1.5rem; text-align: left;
+    border-bottom: 1px solid var(--light-gray);
+    font-size: 0.95rem;
+  }
+  .duality-table th {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 400;
+    color: var(--accent);
+  }
+  .duality-table td:first-child { font-weight: 500; }
+  .duality-table td:nth-child(2) { color: #888; }
+
+  /* ── QUOTES ── */
+  .quotes-section { text-align: center; }
+
+  .quote-carousel {
+    position: relative;
+    min-height: 220px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 3rem 0;
+  }
+
+  .quote-slide {
+    position: absolute;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.8s, transform 0.8s;
+    max-width: 600px;
+    pointer-events: none;
+  }
+  .quote-slide.active {
+    opacity: 1; transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .quote-slide blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 3vw, 1.8rem);
+    font-style: italic; font-weight: 300;
+    line-height: 1.6; margin-bottom: 1.5rem;
+  }
+
+  .quote-slide cite {
+    font-family: 'Inter', sans-serif;
+    font-style: normal; font-size: 0.8rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  .quote-dots {
+    display: flex; justify-content: center; gap: 0.8rem;
+  }
+  .quote-dots button {
+    width: 8px; height: 8px; border-radius: 50%;
+    border: 1px solid var(--gray); background: transparent;
+    cursor: pointer; transition: background 0.3s, transform 0.3s;
+    padding: 0;
+  }
+  .quote-dots button.active { background: var(--black); transform: scale(1.3); }
+
+  /* ── INTERACTIVE YIN YANG ── */
+  .interactive-section { text-align: center; }
+
+  .balance-slider-wrap {
+    max-width: 500px; margin: 3rem auto;
+  }
+
+  .balance-slider {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 3px;
+    background: linear-gradient(to right, var(--black) 50%, var(--light-gray) 50%);
+    border-radius: 2px; outline: none;
+    cursor: pointer;
+  }
+  .balance-slider::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 20px; height: 20px;
+    border-radius: 50%; background: var(--black);
+    border: 3px solid var(--white);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    cursor: pointer;
+  }
+
+  .balance-labels {
+    display: flex; justify-content: space-between;
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gray); margin-top: 0.8rem;
+  }
+
+  .balance-message {
+    margin-top: 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-style: italic;
+    color: #555; min-height: 2rem;
+    transition: opacity 0.4s;
+  }
+
+  .interactive-yin-yang {
+    width: 150px; height: 150px; margin: 2rem auto;
+    transition: transform 0.5s;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 4rem 2rem;
+    border-top: 1px solid var(--light-gray);
+  }
+  footer p { font-size: 0.8rem; color: var(--gray); letter-spacing: 0.05em; }
+  footer .footer-symbol {
+    font-size: 1.5rem; margin-bottom: 1rem;
+    opacity: 0.3;
+  }
+
+  /* ── FADE-IN ANIMATION ── */
+  .fade-in {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { gap: 1.5rem; }
+    .principles-grid { grid-template-columns: 1fr; }
+    .example-item { grid-template-columns: 1fr; gap: 1rem; }
+    .example-icon { width: 60px; height: 60px; font-size: 1.8rem; }
+    section { padding: 5rem 1.5rem; }
+  }
+
+  @media (max-width: 480px) {
+    nav ul { display: none; }
+    .hero h1 { font-size: 2.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="logo">陰陽</div>
+  <ul>
+    <li><a href="#origins">Origins</a></li>
+    <li><a href="#principles">Principles</a></li>
+    <li><a href="#examples">Examples</a></li>
+    <li><a href="#explore">Explore</a></li>
+    <li><a href="#wisdom">Wisdom</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="yin-yang-container">
+    <svg class="yin-yang-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <!-- Black half -->
+      <circle cx="100" cy="100" r="98" fill="#1a1a1a"/>
+      <!-- White half -->
+      <path d="M100,2 A98,98 0 0,1 100,198 A49,49 0 0,1 100,100 A49,49 0 0,0 100,2" fill="#f5f2ed"/>
+      <!-- Black dot in white -->
+      <circle cx="100" cy="51" r="12" fill="#1a1a1a"/>
+      <!-- White dot in black -->
+      <circle cx="100" cy="149" r="12" fill="#f5f2ed"/>
+    </svg>
+  </div>
+  <h1>The Way of<br>Yin & Yang</h1>
+  <p>An ancient philosophy of balance, duality, and the interconnectedness of all things.</p>
+  <div class="scroll-hint">
+    scroll
+    <span></span>
+  </div>
+</section>
+
+<!-- ORIGINS -->
+<section id="origins">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">Origins</div>
+      <h2 class="section-title">Where It All Began</h2>
+      <p class="section-text">
+        The concept of Yin and Yang originates from ancient Chinese philosophy, dating back over 3,000 years. Rooted in the observation of nature — the cycle of day and night, the changing seasons, the ebb and flow of tides — early Chinese thinkers recognized a fundamental pattern: everything exists in pairs of complementary opposites.
+      </p>
+      <p class="section-text">
+        First articulated within the <em>I Ching</em> (Book of Changes) and later refined by scholars of the Zhou Dynasty, Yin and Yang became a cornerstone of Taoist philosophy, traditional Chinese medicine, martial arts, and feng shui. It represents not a battle between good and evil, but a dance of interdependent forces that together form a complete whole.
+      </p>
+    </div>
+
+    <table class="duality-table fade-in">
+      <thead>
+        <tr><th>Yin (陰)</th><th>Yang (陽)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Moon</td><td>Sun</td></tr>
+        <tr><td>Night</td><td>Day</td></tr>
+        <tr><td>Cold</td><td>Hot</td></tr>
+        <tr><td>Passive</td><td>Active</td></tr>
+        <tr><td>Rest</td><td>Movement</td></tr>
+        <tr><td>Feminine</td><td>Masculine</td></tr>
+        <tr><td>Earth</td><td>Heaven</td></tr>
+        <tr><td>Soft</td><td>Hard</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- PRINCIPLES -->
+<section id="principles" style="background: #faf8f5;">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">Core Principles</div>
+      <h2 class="section-title">The Four Truths of Yin & Yang</h2>
+    </div>
+    <div class="principles-grid">
+      <div class="principle-card fade-in">
+        <h3>Interdependence</h3>
+        <p>Yin and Yang cannot exist without each other. Light defines shadow; silence gives meaning to sound. One is the context that makes the other perceivable.</p>
+      </div>
+      <div class="principle-card fade-in">
+        <h3>Mutual Transformation</h3>
+        <p>Yin naturally becomes Yang and Yang becomes Yin — night turns to day, winter yields to summer. Change is the only constant in the universe.</p>
+      </div>
+      <div class="principle-card fade-in">
+        <h3>Balance</h3>
+        <p>When Yin and Yang are in harmony, systems thrive. Imbalance — too much of either force — leads to disruption, whether in health, relationships, or nature.</p>
+      </div>
+      <div class="principle-card fade-in">
+        <h3>Seeds of the Opposite</h3>
+        <p>Within Yin there is always a seed of Yang, and within Yang, a seed of Yin. The dots in the symbol remind us that nothing is purely one or the other.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXAMPLES -->
+<section id="examples" class="alt-bg">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">Real-World Examples</div>
+      <h2 class="section-title">Yin & Yang in Everyday Life</h2>
+      <p class="section-text">The philosophy is not abstract — it lives in every facet of our daily experience.</p>
+    </div>
+    <div class="example-list">
+
+      <div class="example-item fade-in">
+        <div class="example-icon">🌊</div>
+        <div>
+          <h3>Work & Rest</h3>
+          <p>Productivity (Yang) requires recovery (Yin). Athletes train intensely then rest to grow stronger. Burnout occurs when we push without pause — when Yang overwhelms Yin. The most effective people understand that doing nothing is not laziness; it is the other half of doing everything.</p>
+          <div class="example-tags"><span>Health</span><span>Productivity</span></div>
+        </div>
+      </div>
+
+      <div class="example-item fade-in">
+        <div class="example-icon">🌓</div>
+        <div>
+          <h3>Seasons & Nature</h3>
+          <p>Spring and summer embody Yang — growth, warmth, expansion. Autumn and winter are Yin — retreat, cold, conservation. Trees shed leaves (Yin) to gather energy for the bloom (Yang). The cycle never stops; it simply transforms.</p>
+          <div class="example-tags"><span>Nature</span><span>Cycles</span></div>
+        </div>
+      </div>
+
+      <div class="example-item fade-in">
+        <div class="example-icon">🫀</div>
+        <div>
+          <h3>Breathing & Heartbeat</h3>
+          <p>Every inhale (Yang — active, expanding) is followed by an exhale (Yin — passive, releasing). Your heart contracts (Yang) and relaxes (Yin) with every beat. Life itself is a rhythm of opposing, complementary forces.</p>
+          <div class="example-tags"><span>Body</span><span>Health</span></div>
+        </div>
+      </div>
+
+      <div class="example-item fade-in">
+        <div class="example-icon">🤝</div>
+        <div>
+          <h3>Relationships</h3>
+          <p>Healthy relationships balance talking and listening, leading and following, giving and receiving. When one partner is going through difficulty (Yin), the other provides strength (Yang). The roles naturally alternate over time.</p>
+          <div class="example-tags"><span>Relationships</span><span>Communication</span></div>
+        </div>
+      </div>
+
+      <div class="example-item fade-in">
+        <div class="example-icon">🥋</div>
+        <div>
+          <h3>Martial Arts</h3>
+          <p>In Tai Chi, soft yielding movements (Yin) redirect an opponent's hard force (Yang). Strength is not about overpowering; it is about knowing when to be firm and when to flow. The master of combat is the master of balance.</p>
+          <div class="example-tags"><span>Martial Arts</span><span>Strategy</span></div>
+        </div>
+      </div>
+
+      <div class="example-item fade-in">
+        <div class="example-icon">🍽️</div>
+        <div>
+          <h3>Food & Diet</h3>
+          <p>Traditional Chinese medicine classifies foods as cooling (Yin) or warming (Yang). A balanced diet includes both: cooling cucumbers with warming ginger, raw salads with cooked grains. Health emerges from dietary harmony.</p>
+          <div class="example-tags"><span>Food</span><span>Medicine</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE EXPLORE -->
+<section id="explore" style="background: #faf8f5;">
+  <div class="container interactive-section">
+    <div class="fade-in">
+      <div class="section-label" style="justify-content: center;">Explore</div>
+      <h2 class="section-title">Feel the Balance</h2>
+      <p class="section-text" style="max-width: 500px; margin: 0 auto;">Move the slider to shift between Yin and Yang. Notice how imbalance in either direction creates disharmony.</p>
+    </div>
+
+    <div class="fade-in">
+      <svg class="interactive-yin-yang" id="interactiveSymbol" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="98" fill="#1a1a1a"/>
+        <path d="M100,2 A98,98 0 0,1 100,198 A49,49 0 0,1 100,100 A49,49 0 0,0 100,2" fill="#f5f2ed"/>
+        <circle cx="100" cy="51" r="12" fill="#1a1a1a"/>
+        <circle cx="100" cy="149" r="12" fill="#f5f2ed"/>
+      </svg>
+
+      <div class="balance-slider-wrap">
+        <input type="range" class="balance-slider" id="balanceSlider" min="0" max="100" value="50">
+        <div class="balance-labels">
+          <span>Yin</span>
+          <span>Balance</span>
+          <span>Yang</span>
+        </div>
+      </div>
+
+      <div class="balance-message" id="balanceMessage">Perfect harmony — the ideal state.</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTES -->
+<section id="wisdom">
+  <div class="container quotes-section">
+    <div class="fade-in">
+      <div class="section-label" style="justify-content: center;">Wisdom</div>
+      <h2 class="section-title">Words of Balance</h2>
+    </div>
+
+    <div class="quote-carousel fade-in">
+      <div class="quote-slide active">
+        <blockquote>"The Tao that can be told is not the eternal Tao."</blockquote>
+        <cite>Lao Tzu — Tao Te Ching</cite>
+      </div>
+      <div class="quote-slide">
+        <blockquote>"When I let go of what I am, I become what I might be."</blockquote>
+        <cite>Lao Tzu</cite>
+      </div>
+      <div class="quote-slide">
+        <blockquote>"Life is a series of natural and spontaneous changes. Don't resist them; let reality be reality."</blockquote>
+        <cite>Lao Tzu</cite>
+      </div>
+      <div class="quote-slide">
+        <blockquote>"The flame that burns twice as bright burns half as long."</blockquote>
+        <cite>Lao Tzu</cite>
+      </div>
+      <div class="quote-slide">
+        <blockquote>"In the midst of chaos, there is also opportunity."</blockquote>
+        <cite>Sun Tzu</cite>
+      </div>
+    </div>
+    <div class="quote-dots" id="quoteDots"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-symbol">☯</div>
+  <p>Balance is not something you find — it is something you create.</p>
+</footer>
+
+<script>
+  // ── Navbar scroll effect ──
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ── Fade-in on scroll ──
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  fadeEls.forEach(el => observer.observe(el));
+
+  // ── Quote Carousel ──
+  const slides = document.querySelectorAll('.quote-slide');
+  const dotsContainer = document.getElementById('quoteDots');
+  let currentSlide = 0;
+  let autoplay;
+
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.setAttribute('aria-label', `Quote ${i + 1}`);
+    if (i === 0) dot.classList.add('active');
+    dot.addEventListener('click', () => goToSlide(i));
+    dotsContainer.appendChild(dot);
+  });
+
+  function goToSlide(n) {
+    slides[currentSlide].classList.remove('active');
+    dotsContainer.children[currentSlide].classList.remove('active');
+    currentSlide = n;
+    slides[currentSlide].classList.add('active');
+    dotsContainer.children[currentSlide].classList.add('active');
+    resetAutoplay();
+  }
+
+  function nextSlide() { goToSlide((currentSlide + 1) % slides.length); }
+  function resetAutoplay() { clearInterval(autoplay); autoplay = setInterval(nextSlide, 5000); }
+  resetAutoplay();
+
+  // ── Balance Slider ──
+  const slider = document.getElementById('balanceSlider');
+  const message = document.getElementById('balanceMessage');
+  const symbol = document.getElementById('interactiveSymbol');
+
+  const messages = {
+    extremeYin: "Too much stillness — stagnation takes hold. Energy fades without action.",
+    moreYin: "Leaning toward Yin — introspection, quiet, rest. Peaceful, but needs movement.",
+    balance: "Perfect harmony — the ideal state.",
+    moreYang: "Leaning toward Yang — action, drive, ambition. Powerful, but needs rest.",
+    extremeYang: "Too much fire — burnout approaches. Force without rest breaks."
+  };
+
+  slider.addEventListener('input', () => {
+    const v = parseInt(slider.value);
+
+    // Rotate symbol based on slider
+    const rotation = (v - 50) * 3.6;
+    symbol.style.transform = `rotate(${rotation}deg)`;
+
+    // Scale to show imbalance
+    const imbalance = Math.abs(v - 50) / 50;
+    const scale = 1 + imbalance * 0.15;
+    const skew = (v - 50) * 0.1;
+    symbol.style.transform = `rotate(${rotation}deg) scale(${scale}) skewX(${skew}deg)`;
+
+    // Update message
+    if (v < 15) message.textContent = messages.extremeYin;
+    else if (v < 40) message.textContent = messages.moreYin;
+    else if (v <= 60) message.textContent = messages.balance;
+    else if (v <= 85) message.textContent = messages.moreYang;
+    else message.textContent = messages.extremeYang;
+
+    // Update slider gradient
+    slider.style.background = `linear-gradient(to right, var(--black) ${v}%, var(--light-gray) ${v}%)`;
+  });
+</script>
+
+</body>
+</html>
